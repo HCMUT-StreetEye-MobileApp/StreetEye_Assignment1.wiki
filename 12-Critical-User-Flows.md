@@ -1,106 +1,89 @@
 # 12. Sơ đồ Luồng Tương tác Cốt lõi
 
-Nhóm xây dựng 2 sơ đồ luồng người dùng đại diện cho giá trị cốt lõi của MVP **StreetEye**. Các luồng này thể hiện rõ điểm bắt đầu, hành động của người dùng, các nút kiểm tra điều kiện logic (kiểm tra tốc độ xe để bảo vệ an toàn thị giác, kiểm tra kết nối mạng, tự động đóng thông báo khi hết thời gian chờ) và kết quả đầu ra.
+Nhóm xây dựng 2 sơ đồ luồng người dùng đại diện cho giá trị cốt lõi của MVP **StreetEye**, thể hiện rõ điểm bắt đầu, hành động chính, các nút quyết định, nhánh xử lý ngoại lệ và kết quả đầu ra.
 
 ---
 
-## 12.1. Flow 1: Luồng Dẫn đường Chủ động, Nhận Cảnh báo Âm thanh & Xác thực Chướng ngại vật
-*Liên kết trực tiếp với User Stories: **US01, US02, US03, US06, US07***
+## 12.1. Flow 1: Luồng Dẫn đường, Nhận Cảnh báo Âm thanh & Xác thực
+*Liên kết với User Stories: **US01, US02, US03, US06, US07***
 
 ```mermaid
 flowchart TD
-    Start([Bắt đầu: Người dùng mở ứng dụng StreetEye]) --> InputDest[Nhập điểm đến & Tìm tuyến đường]
-    InputDest --> PreCache[Hệ thống tải lộ trình + Lưu bộ nhớ đệm toàn bộ điểm Hazard & Ảnh ngã rẽ trên tuyến]
-    PreCache --> PreviewMap[Hiển thị bản đồ 2D tổng quan kèm số lượng điểm nguy hiểm sắp đi qua]
+    Start(["Bắt đầu: Mở app & Nhập điểm đến"]) --> PreCache["Tải lộ trình & Lưu đệm điểm nguy hiểm"]
+    PreCache --> Inspect{"Xem trước chi tiết<br/>điểm cảnh báo?"}
     
-    PreviewMap --> CheckInspect{Người dùng có bấm xem chi tiết điểm nguy hiểm khi xe đang dừng?}
-    CheckInspect -- Có --> ShowDetailModal[Mở thẻ xem trước Hình ảnh xác thực & Loại chướng ngại vật]
-    ShowDetailModal --> StartNavBtn[Người dùng bấm Bắt đầu đi & Gắn máy lên xe / Đeo tai nghe]
-    CheckInspect -- Không --> StartNavBtn
+    Inspect -- "Có (Khi xe dừng)" --> ShowModal["Hiện ảnh xác thực & Loại nguy hiểm"]
+    ShowModal --> StartNav["Bắt đầu đi & Theo dõi GPS"]
+    Inspect -- "Không" --> StartNav
     
-    StartNavBtn --> ActiveGPS[Theo dõi GPS & Tự động giảm tần suất quét nếu xe dừng đèn đỏ để tiết kiệm pin]
-    ActiveGPS --> CheckDistance{Khoảng cách tới điểm sự kiện <= 100m?}
-    
-    CheckDistance -- Chưa tới (> 100m) --> ActiveGPS
+    StartNav --> CheckDist{"Cách điểm sự kiện <= 100m?"}
+    CheckDist -- "Chưa tới" --> StartNav
     
     %% Nhánh 1: Ngã rẽ phức tạp
-    CheckDistance -- Có: Điểm Ngã rẽ phức tạp (<= 100m) --> PlayLandmarkVoice["Phát giọng đọc Mốc nhận diện: VD Rẽ phải ngay cạnh Cây xăng Petrolimex"]
-    PlayLandmarkVoice --> ShowGlanceCard[Hiển thị Thẻ ảnh mốc nhận diện thu gọn ở góc trên màn hình]
-    ShowGlanceCard --> PassIntersection[Xe di chuyển qua khỏi tọa độ nút giao 20m]
-    PassIntersection --> AutoHideCard[Tự động ẩn Thẻ ảnh mốc nhận diện để trả lại không gian bản đồ]
-    AutoHideCard --> CheckArrived
+    CheckDist -- "Ngã rẽ phức tạp" --> TurnCue["Phát giọng đọc tên mốc<br/>+ Hiện thẻ ảnh nhỏ"]
+    TurnCue --> HideCard["Qua ngã rẽ: Tự ẩn thẻ ảnh"]
+    HideCard --> Arrived
     
     %% Nhánh 2: Điểm nguy hiểm mặt đường
-    CheckDistance -- Có: Điểm Ổ gà / Ngập nước / Rào chắn (<= 100m) --> CheckBikeSpeed{Kiểm tra vận tốc xe hiện tại?}
+    CheckDist -- "Ổ gà / Ngập / Rào chắn" --> Speed{"Tốc độ xe > 10 km/h?"}
+    Speed -- "Đang chạy nhanh" --> AudioOnly["Chỉ phát âm thanh TTS<br/>+ Phóng to Icon đỏ (Ẩn ảnh)"]
+    Speed -- "Đang dừng / Đi chậm" --> AudioImg["Phát âm thanh TTS<br/>+ Hiện ảnh nhỏ"]
     
-    CheckBikeSpeed -- Đang chạy (> 10 km/h) --> AudioAlertOnly[Phát âm thanh cảnh báo sớm TTS + Phóng to Icon Đỏ trên bản đồ - KHÔNG bật pop-up ảnh chi tiết]
-    CheckBikeSpeed -- Đang dừng / Bò chậm (<= 10 km/h) --> AudioPlusThumb[Phát âm thanh cảnh báo TTS + Hiển thị khung ảnh nhỏ vị trí chướng ngại vật]
+    AudioOnly --> Verify{"Qua điểm báo: Hỏi xác nhận<br/>trong 5 giây"}
+    AudioImg --> Verify
     
-    AudioAlertOnly --> PassHazardPoint[Xe vừa đi qua tọa độ điểm cảnh báo]
-    AudioPlusThumb --> PassHazardPoint
+    Verify -- "Chạm: Vẫn còn" --> Up["Tăng điểm tin cậy"]
+    Verify -- "Chạm: Đã hết" --> Down["Giảm điểm / Ẩn cảnh báo"]
+    Verify -- "Hết 5 giây không chạm" --> Skip["Tự đóng thanh hỏi"]
     
-    %% Luồng xác thực làm sạch dữ liệu
-    PassHazardPoint --> ShowVerifyBar["Hiện thanh xác nhận 1 chạm ở đáy màn hình trong 5 giây: Chướng ngại vật vẫn còn chứ?"]
-    ShowVerifyBar --> VerifyDecision{Hành động của người dùng trong 5 giây?}
+    Up --> Arrived{"Đã đến đích?"}
+    Down --> Arrived
+    Skip --> Arrived
     
-    VerifyDecision -- Chạm Vẫn còn --> IncreaseScore[Tăng điểm tin cậy Confidence Score & Cập nhật thời gian mới nhất]
-    VerifyDecision -- Chạm Đã hết --> DecreaseScore[Giảm điểm tin cậy / Tự động gỡ ghim nếu đủ 3 người báo đã hết]
-    VerifyDecision -- Không chạm sau 5 giây --> TimeoutDismiss[Tự động đóng thanh xác nhận, không làm phiền người lái]
-    
-    IncreaseScore --> CheckArrived{Đã đến điểm đích chưa?}
-    DecreaseScore --> CheckArrived
-    TimeoutDismiss --> CheckArrived
-    
-    CheckArrived -- Chưa đến --> ActiveGPS
-    CheckArrived -- Đã đến đích --> EndTrip([Kết thúc dẫn đường & Chuyển sang màn hình Tổng kết chuyến đi])
+    Arrived -- "Chưa" --> StartNav
+    Arrived -- "Đã đến" --> End(["Kết thúc chuyến đi"])
 ```
 
 ---
 
-## 12.2. Flow 2: Luồng Báo cáo Chướng ngại vật An toàn (1-Tap Quick Flag & Cảm biến Gia tốc Thụ động)
-*Liên kết trực tiếp với User Stories: **US04, US05, US07***
+## 12.2. Flow 2: Luồng Báo cáo Chướng ngại vật (1 Chạm & Cảm biến Tự động)
+*Liên kết với User Stories: **US04, US05, US07***
 
 ```mermaid
 flowchart TD
-    Start([Đang trong chế độ Dẫn đường]) --> DetectionSource{Nguồn phát hiện chướng ngại vật mới?}
+    Start(["Đang trong chế độ Dẫn đường"]) --> Source{"Nguồn phát hiện<br/>chướng ngại vật?"}
     
-    %% Nhánh A: Người dùng chủ động bấm Quick-Tap 1 chạm
-    DetectionSource -- 1. Chủ động: Người dùng nhìn thấy ổ gà / điểm ngập --> TapFAB[Người dùng chạm 1 lần vào Nút nổi lớn Ghim Nguy Hiểm trên màn hình]
-    TapFAB --> LockGPS[Hệ thống lập tức khóa tọa độ GPS tại thời điểm chạm & Phát rung phản hồi]
-    LockGPS --> ShowBigIcons["Hiện 3 nút biểu tượng cực lớn trong 4 giây: Ổ GÀ / NGẬP NƯỚC / RÀO CHẮN"]
+    %% Nhánh A: Chủ động 1 chạm
+    Source -- "1. Người dùng bấm nút" --> Tap["Chạm nút nổi Ghim Nguy Hiểm<br/>(Khóa tọa độ GPS)"]
+    Tap --> Menu{"Chọn loại trong 4 giây?<br/>(Ổ gà / Ngập / Rào chắn)"}
     
-    ShowBigIcons --> CategoryChoice{Người dùng có chạm chọn loại trong 4 giây?}
-    CategoryChoice -- Có chọn loại --> TagSpecific[Gán nhãn loại nguy hiểm tương ứng cho tọa độ vừa khóa]
-    CategoryChoice -- Không chọn sau 4 giây --> TagDefault[Tự động gán nhãn Cảnh báo mặt đường chung & Thu gọn menu ngay lập tức]
+    Menu -- "Có chọn" --> Tag1["Gán nhãn loại nguy hiểm"]
+    Menu -- "Không chọn (Hết 4 giây)" --> Tag2["Gán nhãn Mặc định & Tự đóng"]
     
-    TagSpecific --> CheckConnectivity{Kiểm tra kết nối mạng Internet?}
-    TagDefault --> CheckConnectivity
+    Tag1 --> Net{"Có mạng 4G?"}
+    Tag2 --> Net
     
-    CheckConnectivity -- Có mạng 4G --> PushRealtime[Gửi bản tin Hazard lên Server & Hiển thị ghim trên bản đồ]
-    CheckConnectivity -- Mất mạng --> SaveOfflineQueue[Lưu vào hàng đợi SQLite Local Queue, tự động đồng bộ ngầm khi có mạng lại]
+    Net -- "Có mạng" --> Sync["Gửi ngay lên Server"]
+    Net -- "Mất mạng" --> Local["Lưu tạm SQLite chờ đồng bộ"]
     
-    %% Nhánh B: Cảm biến gia tốc tự động phát hiện
-    DetectionSource -- 2. Thụ động: Xe sụp ổ gà / Dằn xóc mạnh --> ReadSensor[Cảm biến Accelerometer ghi nhận xung lực trục Z vượt ngưỡng > 2.5g]
-    ReadSensor --> FilterNoise{Kiểm tra điều kiện lọc nhiễu: Vận tốc GPS > 15 km/h & Điện thoại cố định góc nghiêng?}
+    %% Nhánh B: Cảm biến tự động
+    Source -- "2. Xe sụp ổ gà / Xóc mạnh" --> Sensor["Gia tốc kế bắt cú xóc > 2.5g"]
+    Sensor --> Valid{"Tốc độ > 15 km/h &<br/>Máy cố định?"}
     
-    FilterNoise -- Không thỏa mãn --> DiscardSignal[Bỏ qua tín hiệu nhiễu - Không lưu]
-    DiscardSignal --> Start
+    Valid -- "Sai (Nhiễu cầm tay)" --> Ignore(["Bỏ qua tín hiệu nhiễu"])
+    Valid -- "Đúng" --> Temp["Lưu ngầm tọa độ nghi vấn"]
     
-    FilterNoise -- Thỏa mãn --> LogCandidate[Âm thầm lưu tọa độ Điểm nghi vấn ổ gà vào bộ nhớ tạm - KHÔNG bật thông báo làm phiền lúc đang lái]
+    %% Hậu kỳ cuối chuyến đi
+    Sync --> Stop["Dừng xe kết thúc chuyến đi"]
+    Local --> Stop
+    Temp --> Stop
     
-    %% Hậu kỳ sau khi kết thúc chuyến đi
-    PushRealtime --> TripFinished[Người dùng đến đích & Dừng xe an toàn]
-    SaveOfflineQueue --> TripFinished
-    LogCandidate --> TripFinished
+    Stop --> Review{"Xác nhận điểm cảm biến<br/>hoặc thêm ảnh?"}
+    Review -- "Xác nhận" --> Pub["Cập nhật lên Bản đồ cộng đồng"]
+    Review -- "Bỏ qua" --> Keep["Chỉ giữ điểm bấm tay,<br/>xóa điểm cảm biến"]
     
-    TripFinished --> ShowPostRideSummary[Màn hình Post-Ride Review: Hiển thị danh sách các điểm đã Ghim 1-chạm hoặc Cảm biến tự bắt dọc đường]
-    ShowPostRideSummary --> PostRideAction{Người dùng muốn xác nhận điểm cảm biến / bổ sung ảnh?}
-    
-    PostRideAction -- Bấm Xác nhận / Bổ sung chi tiết --> PublishVerified[Đồng bộ dữ liệu đã xác thực lên Bản đồ Cộng đồng StreetEye]
-    PostRideAction -- Bấm Bỏ qua / Đóng ứng dụng --> KeepBasicPin[Lưu giữ các điểm Quick-Tap cơ bản & Hủy các điểm cảm biến chưa xác nhận]
-    
-    PublishVerified --> EndFlow([Hoàn tất quy trình đóng góp dữ liệu an toàn])
-    KeepBasicPin --> EndFlow
+    Pub --> End(["Hoàn tất đóng góp"])
+    Keep --> End
 ```
 
 ---
