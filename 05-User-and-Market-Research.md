@@ -4,17 +4,17 @@
 
 ### A. Phương pháp & Thời gian thực hiện
 * **Phương pháp nghiên cứu:** Khảo sát định lượng kết hợp câu hỏi mở định tính có kiểm soát đối tượng qua câu hỏi sàng lọc ở đầu biểu mẫu.
-* **Thời gian thu thập:** Từ ngày `05/10/2026` (21:42) đến ngày `12/10/2026` (09:59).
-* **Kênh phân phối & Tuyển chọn mẫu:** Biểu mẫu được phân phối thông qua hệ thống đánh giá chéo Peer Review Arena của học phần CO3043 và nhóm sinh viên đang học tập, di chuyển hàng ngày tại TP.HCM (chủ yếu thuộc Trường ĐH Bách Khoa – ĐHQG-TP.HCM).
+* **Thời gian thu thập:** Từ ngày `05/10/2026` đến ngày `12/10/2026`.
+* **Kênh phân phối & Tuyển chọn mẫu:** Biểu mẫu được phân phối thông qua hệ thống đánh giá chéo Peer Review Arena - nhóm sinh viên đang học tập, di chuyển hàng ngày tại TP.HCM (chủ yếu thuộc Trường ĐH Bách Khoa – ĐHQG-TP.HCM).
 * **Kiểm soát thiên kiến trong thiết kế câu hỏi:** 
   * Không sử dụng các câu hỏi dẫn dắt mang tính khen ngợi giải pháp.
   * Trong các câu hỏi kiểm chứng tính năng (Mốc nhận diện và Cảnh báo ổ gà), biểu mẫu chủ động đưa vào các lựa chọn phản biện hoặc phủ định trực tiếp (ví dụ: *"Tiềm ẩn rủi ro xao nhãng nguy hiểm"*, *"Bản đồ 2D đã đủ"*, *"Tính năng này không cần thiết"*, *"Tôi không muốn thao tác hay đóng góp dữ liệu"*) để đo lường trung thực phản ứng khước từ của người dùng.
 
 ### B. Làm sạch Dữ liệu & Báo cáo Minh bạch
 * **Tổng số bản ghi thu nhận:** `18` bản ghi.
-* **Sàng lọc đối tượng:** Loại bỏ `01` bản ghi (`05/10/2026 21:45:39`) do người trả lời chọn *"Không sử dụng xe máy"* tại câu hỏi sàng lọc số 1 và được hệ thống tự động chuyển hướng kết thúc sớm.
+* **Sàng lọc đối tượng:** Loại bỏ `01` bản ghi (`05/10/2026 21:45:39`) do người trả lời chọn *"Không sử dụng xe máy"* tại câu hỏi sàng lọc.
 * **Tập dữ liệu hợp lệ đưa vào phân tích:** **$N = 17$ người điều khiển xe máy đô thị**.
-* **Tính minh bạch của nguồn mẫu:** Trong 17 bản ghi hợp lệ có `16` phản hồi từ người dùng độc lập (gồm 11 sinh viên xác thực qua email học thuật `@hcmut.edu.vn` và 5 người dùng email cá nhân `@gmail.com`) cùng `01` bản ghi đầu tiên từ thành viên nhóm (`05/10/2026 21:42:13`). Dù nếu tách riêng $N=16$ người dùng độc lập hay tính gộp $N=17$, các xu hướng thống kê cốt lõi đều không thay đổi. Dưới đây là thống kê chi tiết trên tập $N = 17$ bản ghi hợp lệ.
+* **Tính minh bạch của nguồn mẫu:** Trong 17 bản ghi hợp lệ có `16` phản hồi từ người dùng độc lập. Dưới đây là thống kê chi tiết trên tập $N = 17$ bản ghi hợp lệ.
 
 ---
 
