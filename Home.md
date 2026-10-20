@@ -11,10 +11,10 @@
 | STT | Họ và Tên | MSSV | GitHub | Vai trò chính |
 | :-: | :--- | :---: | :--- | :--- |
 | 1 | Tô Thế Hưng | 2211384 | `tothehung` | Product Lead |
-| 2 | [Tên TV 2] | [MSSV] | `@username` |  |
-| 3 | [Tên TV 3] | [MSSV] | `@username` |  |
-| 4 | [Tên TV 4] | [MSSV] | `@username` |  |
-
+| 2 | Nguyễn Đình Khang | 2411451 | `MoonLovesMath` | Member |
+| 3 | Mai Trịnh Thiên Ân  | 2310182 | `Leduo-1712 ` | Member |
+| 4 | Phùng Xương Cận | 2210348 | `canxphung` | Member |
+| 5 | Huỳnh Cẩm Ly | 2312008 | `Zinlia` | Member |
 ---
 
 ## Assignment 1
