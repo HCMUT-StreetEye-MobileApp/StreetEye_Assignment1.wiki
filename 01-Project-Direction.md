@@ -41,4 +41,4 @@ Dựa trên khảo sát thực tế người dùng mục tiêu (N = 17), vấn �
   3. **Hybrid Data Collection:** Thay thế việc bắt người dùng dừng xe chụp ảnh bằng **Nút báo cáo 1 chạm (1-Tap Quick Flag)**, **Tự động phát hiện độ xóc qua cảm biến gia tốc (Accelerometer)** và **Nạp sẵn dữ liệu mở (Mapillary API & Cổng thông tin giao thông)**.
 
 ---
-⬅️ [Trang chủ (Home)](Home) | ➡️ [2. Mobile Product Rationale](02-Mobile-Product-Rationale)
+<--- [Trang chủ (Home)](Home) | ---> [2. Mobile Product Rationale](02-Mobile-Product-Rationale)
