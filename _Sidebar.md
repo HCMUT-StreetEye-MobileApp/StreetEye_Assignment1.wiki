@@ -18,7 +18,6 @@
 * **[13. Project Plan & Traceability](13-Project-Plan-and-Traceability)**
 
 ---
-### Liên kết Ngoài
-* [Bảng Kanban GitHub Project](DÁN_LINK_PROJECT_BOARD)
-* [Dữ liệu Khảo sát (Google Sheets)](DÁN_LINK_GOOGLE_SHEET)
+### Another Links
+* [Dữ liệu Khảo sát (Google Sheets)](https://docs.google.com/spreadsheets/d/1cKZmn2UF93ZkqqS6xtTuRBior2vT-cHEBMWRxykkQX0/edit?usp=sharing)
 * [Mẫu Google Forms](https://forms.gle/mLpMfrsdEafx7jjk8)
