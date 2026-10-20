@@ -15,7 +15,7 @@ flowchart TD
     
     PreviewMap --> CheckInspect{Người dùng có bấm xem chi tiết điểm nguy hiểm khi xe đang dừng?}
     CheckInspect -- Có --> ShowDetailModal[Mở thẻ xem trước Hình ảnh xác thực & Loại chướng ngại vật]
-    ShowDetailModal --> StartNavBtn[Người dùng bấm 'Bắt đầu đi' & Gắn máy lên xe / Đeo tai nghe]
+    ShowDetailModal --> StartNavBtn[Người dùng bấm Bắt đầu đi & Gắn máy lên xe / Đeo tai nghe]
     CheckInspect -- Không --> StartNavBtn
     
     StartNavBtn --> ActiveGPS[Theo dõi GPS & Tự động giảm tần suất quét nếu xe dừng đèn đỏ để tiết kiệm pin]
@@ -24,7 +24,7 @@ flowchart TD
     CheckDistance -- Chưa tới (> 100m) --> ActiveGPS
     
     %% Nhánh 1: Ngã rẽ phức tạp
-    CheckDistance -- Có: Điểm Ngã rẽ phức tạp (<= 100m) --> PlayLandmarkVoice[Phát giọng đọc Mốc nhận diện: VD 'Rẽ phải ngay cạnh Cây xăng Petrolimex']
+    CheckDistance -- Có: Điểm Ngã rẽ phức tạp (<= 100m) --> PlayLandmarkVoice["Phát giọng đọc Mốc nhận diện: VD Rẽ phải ngay cạnh Cây xăng Petrolimex"]
     PlayLandmarkVoice --> ShowGlanceCard[Hiển thị Thẻ ảnh mốc nhận diện thu gọn ở góc trên màn hình]
     ShowGlanceCard --> PassIntersection[Xe di chuyển qua khỏi tọa độ nút giao 20m]
     PassIntersection --> AutoHideCard[Tự động ẩn Thẻ ảnh mốc nhận diện để trả lại không gian bản đồ]
@@ -40,11 +40,11 @@ flowchart TD
     AudioPlusThumb --> PassHazardPoint
     
     %% Luồng xác thực làm sạch dữ liệu
-    PassHazardPoint --> ShowVerifyBar[Hiện thanh xác nhận 1 chạm ở đáy màn hình trong 5 giây: 'Chướng ngại vật vẫn còn chứ?']
+    PassHazardPoint --> ShowVerifyBar["Hiện thanh xác nhận 1 chạm ở đáy màn hình trong 5 giây: Chướng ngại vật vẫn còn chứ?"]
     ShowVerifyBar --> VerifyDecision{Hành động của người dùng trong 5 giây?}
     
-    VerifyDecision -- Chạm 'Vẫn còn' --> IncreaseScore[Tăng điểm tin cậy Confidence Score & Cập nhật thời gian mới nhất]
-    VerifyDecision -- Chạm 'Đã hết' --> DecreaseScore[Giảm điểm tin cậy / Tự động gỡ ghim nếu đủ 3 người báo đã hết]
+    VerifyDecision -- Chạm Vẫn còn --> IncreaseScore[Tăng điểm tin cậy Confidence Score & Cập nhật thời gian mới nhất]
+    VerifyDecision -- Chạm Đã hết --> DecreaseScore[Giảm điểm tin cậy / Tự động gỡ ghim nếu đủ 3 người báo đã hết]
     VerifyDecision -- Không chạm sau 5 giây --> TimeoutDismiss[Tự động đóng thanh xác nhận, không làm phiền người lái]
     
     IncreaseScore --> CheckArrived{Đã đến điểm đích chưa?}
@@ -65,13 +65,13 @@ flowchart TD
     Start([Đang trong chế độ Dẫn đường]) --> DetectionSource{Nguồn phát hiện chướng ngại vật mới?}
     
     %% Nhánh A: Người dùng chủ động bấm Quick-Tap 1 chạm
-    DetectionSource -- 1. Chủ động: Người dùng nhìn thấy ổ gà / điểm ngập --> TapFAB[Người dùng chạm 1 lần vào Nút nổi lớn 'Ghim Nguy Hiểm' trên màn hình]
+    DetectionSource -- 1. Chủ động: Người dùng nhìn thấy ổ gà / điểm ngập --> TapFAB[Người dùng chạm 1 lần vào Nút nổi lớn Ghim Nguy Hiểm trên màn hình]
     TapFAB --> LockGPS[Hệ thống lập tức khóa tọa độ GPS tại thời điểm chạm & Phát rung phản hồi]
-    LockGPS --> ShowBigIcons[Hiện 3 nút biểu tượng cực lớn trong 4 giây: Ổ GÀ | NGẬP NƯỚC | RÀO CHẮN]
+    LockGPS --> ShowBigIcons["Hiện 3 nút biểu tượng cực lớn trong 4 giây: Ổ GÀ / NGẬP NƯỚC / RÀO CHẮN"]
     
     ShowBigIcons --> CategoryChoice{Người dùng có chạm chọn loại trong 4 giây?}
     CategoryChoice -- Có chọn loại --> TagSpecific[Gán nhãn loại nguy hiểm tương ứng cho tọa độ vừa khóa]
-    CategoryChoice -- Không chọn sau 4 giây --> TagDefault[Tự động gán nhãn 'Cảnh báo mặt đường chung' & Thu gọn menu ngay lập tức]
+    CategoryChoice -- Không chọn sau 4 giây --> TagDefault[Tự động gán nhãn Cảnh báo mặt đường chung & Thu gọn menu ngay lập tức]
     
     TagSpecific --> CheckConnectivity{Kiểm tra kết nối mạng Internet?}
     TagDefault --> CheckConnectivity
@@ -86,7 +86,7 @@ flowchart TD
     FilterNoise -- Không thỏa mãn --> DiscardSignal[Bỏ qua tín hiệu nhiễu - Không lưu]
     DiscardSignal --> Start
     
-    FilterNoise -- Thỏa mãn --> LogCandidate[Âm thầm lưu tọa độ 'Điểm nghi vấn ổ gà' vào bộ nhớ tạm - KHÔNG bật thông báo làm phiền lúc đang lái]
+    FilterNoise -- Thỏa mãn --> LogCandidate[Âm thầm lưu tọa độ Điểm nghi vấn ổ gà vào bộ nhớ tạm - KHÔNG bật thông báo làm phiền lúc đang lái]
     
     %% Hậu kỳ sau khi kết thúc chuyến đi
     PushRealtime --> TripFinished[Người dùng đến đích & Dừng xe an toàn]
