@@ -1,0 +1,23 @@
+# 7. Đánh giá Bằng chứng & Quyết định Sản phẩm
+
+Dựa trên dữ liệu khảo sát thực tế (N = 17 người đi xe máy đô thị) và phân tích đối thủ cạnh tranh, nhóm đánh giá từng giả thuyết và đưa ra các quyết định điều chỉnh thiết kế sản phẩm một cách khách quan:
+
+## 7.1. Bảng Đánh giá Giả thuyết & Quyết định Sản phẩm
+
+| Mã Giả thuyết | Tóm tắt Bằng chứng Thu được | Hạn chế còn tồn tại | Quyết định | Thay đổi Cụ thể trong Dự án |
+| :---: | :--- | :--- | :---: | :--- |
+| **A1:** Tần suất & Mức độ nghiêm trọng của bài toán | • Mức độ bất tiện trung bình đạt **3.82/5** (64.7% chọn mức 4–5).<br>• **70.6%** từng rẽ nhầm/lố ngã rẽ; **64.7%** từng đi vào vùng ngập/thi công không báo trước; **58.8%** từng sụp ổ gà/phanh gấp. | Mẫu khảo sát tập trung ở TP.HCM, chưa kiểm chứng ở các đô thị nhỏ hơn. | **KEEP** | Giữ nguyên định hướng giải quyết bài toán cảnh báo rủi ro mặt đường (ổ gà, ngập nước, rào chắn) và hỗ trợ định hướng tại các nút giao phức tạp cho người đi xe máy. |
+| **A2a:** Hiển thị pop-up ảnh chụp ổ gà/chướng ngại vật khi đang lái xe | • **Bằng chứng bác bỏ mạnh mẽ:** Có tới **58.8%** chỉ muốn **nghe âm thanh cảnh báo sớm trước 50–100m** và **11.8%** chỉ cần icon màu đỏ lớn.<br>• Chỉ **23.5%** muốn xem pop-up ảnh ổ gà khi đang chạy.<br>• Người dùng lo sợ việc nhìn ảnh chi tiết gây xao nhãng dẫn đến tai nạn. | Chưa đo đạc thực nghiệm thời gian liếc nhìn màn hình ngoài đường thật. | **REJECT & REVISE** | **Thay đổi cốt lõi 1:** Loại bỏ hoàn toàn tính năng tự động bung cửa sổ ảnh ổ gà khi xe đang di chuyển (> 10 km/h). Chuyển sang cơ chế **Proactive Audio Radar** phát giọng nói cảnh báo từ khoảng cách 50–100m kèm icon đỏ tương phản cao. Hình ảnh xác thực của ổ gà chỉ hiển thị khi người dùng bấm xem trước lộ trình lúc xe đang dừng. |
+| **A2b:** Hiển thị ảnh thực tế Mốc nhận diện tại ngã rẽ phức tạp | • **52.9%** khẳng định ảnh mốc nhận diện giúp tìm hướng đi nhanh hơn mũi tên 2D.<br>• **11.8%** chỉ ra rằng tính năng này chỉ an toàn và hữu ích nếu **kèm giọng nói đọc tên mốc nhận diện**.<br>• **17.6%** cảnh báo nguy cơ mất tập trung nếu ảnh quá rối. | Độ phủ và chất lượng ảnh của Mapillary API tại một số hẻm nhỏ ở TP.HCM có thể không đồng đều. | **REVISE** | **Thay đổi cốt lõi 2:** Không hiển thị ảnh cho mọi đoạn đường như ý tưởng sơ khai. Chỉ hiển thị **Thẻ ảnh thu gọn** tại các nút giao chuyển hướng phức tạp, đi kèm câu lệnh âm thanh đọc rõ mốc nhận diện (ví dụ: *"Rẽ phải ngay cạnh Cây xăng Petrolimex"*), và tự động ẩn thẻ ngay sau khi xe qua ngã rẽ. |
+| **A3:** Cơ chế đóng góp dữ liệu từ người dùng | • **47.1%** sẵn sàng đóng góp nếu chỉ cần chạm 1 lần vào nút lớn.<br>• **35.3%** muốn hệ thống **tự động ghi nhận qua cảm biến rung lắc** không cần chạm màn hình.<br>• **17.6%** từ chối mọi thao tác khi đang lái xe. | Ý định bấm báo cáo nhanh trong khảo sát (47.1%) có thể cao hơn hành vi thực tế khi đang vội ngoài đường. | **REVISE** | **Thay đổi cốt lõi 3:** Không bắt người dùng dừng xe chụp ảnh. Xây dựng hệ thống thu thập 3 lớp: (1) Nút nổi **1-Tap Quick Flag** tự đóng sau 4 giây; (2) Cảm biến **Accelerometer** tự động ghi nhận xung chấn dọc khi xe sụp ổ gà và hỏi xác nhận sau khi kết thúc chuyến đi; (3) Nạp sẵn dữ liệu mở tại khu vực Pilot để phục vụ nhóm người dùng thụ động. |
+| **A4:** Rào cản giữ chân: Hao pin, Offline & Dữ liệu rác | • **76.5%** đòi hỏi dữ liệu phải cập nhật đúng thực tế.<br>• **58.8%** cần chế độ Offline và giao diện tối giản.<br>• **52.9%** (cùng 8 ý kiến mở) coi **hao pin** là lý do số 1 để gỡ cài đặt app. | Mức tiêu hao pin thực tế chỉ có thể đo chính xác sau khi chạy bản build kỹ thuật trên thiết bị thật. | **INVESTIGATE FURTHER & REVISE** | **Thay đổi cốt lõi 4:** Bổ sung thanh xác nhận nhanh **1 chạm ("Vẫn còn / Đã hết")** để cộng đồng tự lọc bỏ cảnh báo cũ; tự động lưu đệm dữ liệu điểm nguy hiểm của tuyến đường trước khi đi; và điều chỉnh tần suất quét GPS/Sensor theo vận tốc xe để tiết kiệm pin. |
+
+---
+
+## 7.2. Tóm tắt Sự chuyển dịch Định hướng Sản phẩm
+Nhờ quá trình thu thập và phân tích bằng chứng, nhóm đã tránh được sai lầm phổ biến là xây dựng một ứng dụng *"bản đồ ngập tràn hình ảnh gây mất an toàn khi lái xe"*. Sản phẩm **StreetEye** tiến vào giai đoạn thiết kế MVP với định vị thực tế hơn:
+* **Từ:** Bản đồ xem ảnh đường phố liên tục & yêu cầu chụp ảnh báo cáo thủ công.
+* **Chuyển thành:** Trợ lý cảnh báo âm thanh chủ động, dẫn đường bằng mốc nhận diện tinh gọn và phát hiện ổ gà hỗ trợ bởi cảm biến.
+
+---
+<--- [6. Existing Solutions & Alternatives](06-Existing-Solutions-and-Alternatives) | [Home](Home) | [8. Business Canvas](08-Business-Canvas) --->
