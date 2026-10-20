@@ -29,7 +29,6 @@
 ---
 
 ### B. Kiểm chứng Bài toán Thực tế & Hành vi Quá khứ
-*Lưu ý phương pháp luận: Nhóm tách biệt các câu hỏi về **sự cố đã thực sự xảy ra trong quá khứ** để xác thực bài toán một cách đáng tin cậy nhất.*
 
 1. **Bối cảnh vận hành khắc nghiệt nhất:**
    * **Trời mưa lớn, mặt đường trơn hoặc ngập nước:** **76.5% (13/17)** — Khi mặt đường bị nước che phủ, người lái xe máy hoàn toàn mất khả năng quan sát ổ gà bằng mắt thường.
