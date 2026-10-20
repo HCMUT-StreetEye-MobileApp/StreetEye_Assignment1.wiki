@@ -1,9 +1,9 @@
-# 3. Critical Assumptions (Các Giả thuyết Cốt lõi)
+# 3. Critical Assumptions
 
 ## 3.1. Danh sách các giả thuyết của dự án
 Trước khi thiết kế chi tiết và lập trình, nhóm lập danh sách 5 giả thuyết cốt lõi chứa đựng rủi ro đối với sự thành bại của **StreetEye**:
 
-| Mã | Nội dung Giả thuyết (Assumption Statement) | Phân loại | Mức độ Quan trọng | Mức độ Chưa chắc chắn |
+| Mã | Nội dung Giả thuyết | Phân loại | Mức độ Quan trọng | Mức độ Chưa chắc chắn |
 | :---: | :--- | :--- | :---: | :---: |
 | **A1** | Người đi xe máy tại đô thị thường xuyên gặp sự cố (sụp ổ gà, đi vào vùng ngập/thi công, lố ngã rẽ) do bản đồ 2D hiện tại thiếu thông tin bề mặt đường và mốc trực quan. | Problem & Frequency | Rất cao | Thấp |
 | **A2** | Việc hiển thị hình ảnh thực tế (pop-up ảnh chụp) của cả ngã rẽ lẫn các chướng ngại vật (ổ gà, ngập nước) ngay trên màn hình khi đang lái xe sẽ giúp người dùng xử lý tình huống tốt hơn mà **không gây xao nhãng nguy hiểm**. | **Value & UX Safety** | **Rất cao (Critical)** | **Rất cao** |
@@ -13,14 +13,14 @@ Trước khi thiết kế chi tiết và lập trình, nhóm lập danh sách 5 
 
 ---
 
-## 3.2. Lựa chọn Giả thuyết Trọng tâm để Kiểm chứng Đầu tiên (Selected Critical Assumption)
+## 3.2. Lựa chọn Giả thuyết Trọng tâm để Kiểm chứng Đầu tiên
 
 Nhóm lựa chọn tổ hợp **Giả thuyết A2 & A3** làm trọng tâm điều tra trong giai đoạn Product Discovery:
 
-> **Tuyên bố giả thuyết cần kiểm chứng (Investigated Claim):**  
+> **Investigated Claim:**  
 > *"Người điều khiển xe máy đô thị muốn xem hình ảnh thực tế trên màn hình cho cả ngã rẽ phức tạp lẫn các điểm chướng ngại vật (ổ gà, ngập nước) khi đang di chuyển, và họ sẵn sàng đóng góp lại dữ liệu mặt đường thông qua thao tác chạm nhanh hoặc cảm biến tự động."*
 
-### Lý do lựa chọn giả thuyết này:
+### Lý do:
 1. **Tính cụ thể và khả năng kiểm chứng (Specific & Testable):** Có thể đo lường rõ ràng qua việc đặt người dùng vào tình huống lựa chọn giữa *Hình ảnh trực quan*, *Âm thanh cảnh báo*, và *Biểu tượng tối giản*, cũng như lựa chọn phương thức báo cáo họ chấp nhận sử dụng.
 2. **Tác động trực tiếp đến quyết định thiết kế sản phẩm (Capable of Changing Product Decisions):** 
    * Nếu giả thuyết này **đúng**: MVP sẽ tập trung vào giao diện giàu hình ảnh (Visual-centric UI) với các cửa sổ pop-up ảnh tại mọi điểm cảnh báo.
