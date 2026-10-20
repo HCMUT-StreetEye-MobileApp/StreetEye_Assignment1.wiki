@@ -10,7 +10,7 @@ Người điều khiển xe máy tại các đô thị lớn ở Việt Nam (đ�
 
 ## 1.2. Đối tượng người dùng mục tiêu (Target Users)
 * **Nhóm người dùng trọng tâm (Primary Target Users):** Sinh viên đại học, người đi làm trẻ và tài xế giao hàng di chuyển thường xuyên bằng **xe máy** tại khu vực nội thành và ven đô TP.HCM (tần suất di chuyển từ 3–7 ngày/tuần), thường xuyên phải tìm đường tới các địa điểm mới.
-* **Đặc điểm hành vi & Thiết bị:** Gắn điện thoại trên giá đỡ ghi-đông xe máy hoặc bỏ túi kết nối tai nghe khi di chuyển; nhạy cảm với mức tiêu thụ pin, độ nóng của máy và sự phức tạp của giao diện khi đang cầm lái.
+* **Đặc điểm hành vi & Thiết bị:** Gắn điện thoại trên giá đỡ ghi-đông xe máy hoặc bỏ túi mở loa to khi di chuyển; nhạy cảm với mức tiêu thụ pin, độ nóng của máy và sự phức tạp của giao diện khi đang cầm lái.
 
 ---
 
