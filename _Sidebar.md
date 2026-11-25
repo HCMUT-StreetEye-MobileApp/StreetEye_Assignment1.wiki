@@ -17,6 +17,10 @@
 * **[12. Critical User Flows](12-Critical-User-Flows)**
 * **[13. Project Plan & Traceability](13-Project-Plan-and-Traceability)**
 
+### Assignment 2
+
+* **[14. Thiết kế, prototype và kiểm thử](14-Assignment-2)**
+
 ---
 ### Another Links
 * [Dữ liệu Khảo sát (Google Sheets)](https://docs.google.com/spreadsheets/d/1cKZmn2UF93ZkqqS6xtTuRBior2vT-cHEBMWRxykkQX0/edit?usp=sharing)

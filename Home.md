@@ -31,3 +31,7 @@
 11. [[11. User Stories|11-User-Stories]] – Các câu chuyện người dùng có truy vết nguồn gốc.
 12. [[12. Critical User Flows|12-Critical-User-Flows]] – Sơ đồ luồng logic dẫn đường và báo cáo nguy hiểm.
 13. [[13. Project Plan & Traceability|13-Project-Plan-and-Traceability]] – Ma trận truy vết và phân công Task GitHub.
+
+## Assignment 2
+
+[[14. Thiết kế, prototype và kiểm thử người dùng|14-Assignment-2]] – Ba sản phẩm của nhóm, hai luồng để trải nghiệm và các thay đổi sau vòng kiểm thử đầu tiên.
